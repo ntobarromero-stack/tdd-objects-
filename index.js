@@ -11,7 +11,9 @@
  * getCohort({cohort: 3476, name: "Charlie"}); // 3476
  */
 export function getCohort(student) {
-  // TODO
+// TODO
+  return student.cohort;
+  
 }
 
 /**
@@ -30,7 +32,12 @@ export function getCohort(student) {
  * sortStudents({cohort: 1, name: "Alice"}, {cohort: 2, name: "Alice"}); // {cohort: 1, name: "Alice"}
  */
 export function sortStudents(studentA, studentB) {
-  // TODO
+   // TODO
+  if (studentB.name < studentA.name) {
+    return studentB;
+  }
+  return studentA;
+ 
 }
 
 /**
@@ -48,6 +55,11 @@ export function sortStudents(studentA, studentB) {
  */
 export function makeFlag(color, icon) {
   // TODO
+  return {
+    color: color,
+    icon: icon,
+  };
+ 
 }
 
 /**
@@ -63,7 +75,11 @@ export function makeFlag(color, icon) {
  * increment({value: -5}); // {value: -4}
  */
 export function increment(count) {
-  // TODO
+    // TODO
+  return {
+    value: count.value + 1
+  };
+  
 }
 
 /**
@@ -90,7 +106,9 @@ export function increment(count) {
  *
  */
 export function getTaxicabDistance(from, to) {
-  // TODO
+   // TODO
+  return Math.abs(from.x - to.x) + Math.abs(from.y - to.y);
+ 
 }
 
 /**
@@ -107,6 +125,8 @@ export function getTaxicabDistance(from, to) {
  */
 export function getHerbivores(animals) {
   // TODO
+  return animals.filter(animal => animal.isHerbivore === true);
+ 
 }
 
 /**
@@ -122,15 +142,18 @@ export function getHerbivores(animals) {
  * getCarnivoreNames([{name: "Wolf", isCarnivore: true}]); // ["Wolf"]
  */
 export function getCarnivoreNames(animals) {
-  // TODO
+   // TODO
+  const carnivores = animals.filter(animal => animal.isCarnivore === true);
+  return carnivores.map(animal => animal.name);
+
 }
 
 /**
  * @typedef {{name: string, quantity: number, price: number}} Item
  *
  * You may assume that:
- *  - quantities will be non-negative integers
- *  - prices will be non-negative numbers
+ * - quantities will be non-negative integers
+ * - prices will be non-negative numbers
  *
  * @param {Item[]} cart
  * @returns {number} the total cost of all items in the given cart
@@ -144,6 +167,8 @@ export function getCarnivoreNames(animals) {
  */
 export function getTotalCost(cart) {
   // TODO
+  return cart.reduce((total, item) => total + (item.quantity * item.price), 0);
+  
 }
 
 /**
@@ -163,7 +188,13 @@ export function getTotalCost(cart) {
  * zip(["x"], ["x"]); // {x: "x"}
  */
 export function zip(keys, values) {
-  // TODO
+    // TODO
+  const result = {};
+  for (let i = 0; i < keys.length; i++) {
+    result[keys[i]] = values[i];
+  }
+  return result;
+
 }
 
 /**
@@ -180,4 +211,15 @@ export function zip(keys, values) {
  */
 export function countCharacters(word) {
   // TODO
+  const counts = {};
+  for (let i = 0; i < word.length; i++) {
+    const char = word[i];
+    if (counts[char]) {
+      counts[char]++;
+    } else {
+      counts[char] = 1;
+    }
+  }
+  return counts;
+
 }
